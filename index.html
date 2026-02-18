@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SaaSify - Modern SaaS Landing Page</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <style>
+    /* ===== BASE STYLES ===== */
+    body {
+      font-family: "Geist Mono", ui-monospace, monospace;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.95) !important;
+    }
+
+    [data-bs-theme="dark"] .navbar {
+      background-color: rgba(15, 23, 42, 0.95) !important;
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    [data-bs-theme="dark"] .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero .lead {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      opacity: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 1.5rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-rounded {
+      border-radius: 999px;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-rounded:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+    }
+
+    /* ===== FEATURE CARDS ===== */
+    .feature-card {
+      transition: all 0.3s ease;
+      border: none;
+      background: white;
+      height: 100%;
+    }
+
+    [data-bs-theme="dark"] .feature-card {
+      background: #1e293b;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15) !important;
+    }
+
+    .feature-card i {
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover i {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-image {
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .about-checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .about-checklist li {
+      padding: 0.75rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .about-checklist li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-weight: bold;
+      font-size: 1.25rem;
+    }
+
+    /* ===== PRICING SECTION ===== */
+    .pricing-card {
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .pricing-card:hover {
+      border-color: #2563eb;
+      transform: scale(1.05);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+    }
+
+    .pricing-card.popular {
+      border-color: #2563eb;
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+      transform: scale(1.05);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .pricing-price {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #2563eb;
+    }
+
+    /* ===== TESTIMONIAL CARDS ===== */
+    .testimonial-card {
+      border: none;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    [data-bs-theme="dark"] .testimonial-card {
+      background: #1e293b;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #2563eb;
+    }
+
+    .stars {
+      color: #fbbf24;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      border-radius: 2rem;
+    }
+
+    [data-bs-theme="dark"] .cta-section {
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-section h6 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-link:hover {
+      opacity: 1;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .social-icon:hover {
+      background: #2563eb;
+      color: white;
+    }
+
+    /* ===== UTILITIES ===== */
+    .bg-light-gradient {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    }
+
+    [data-bs-theme="dark"] .bg-light-gradient {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: #64748b;
+      margin-bottom: 3rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#home">SaaSify</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navbarMenu" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+        <!-- MEGA MENU -->
+        <li class="nav-item dropdown position-static">
+          <a class="nav-link dropdown-toggle" href="#" id="megaMenuDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Features
+          </a>
+
+          <div class="dropdown-menu w-100 mt-0 rounded-4 shadow-lg border-0" aria-labelledby="megaMenuDropdown">
+            <div class="container">
+              <div class="row py-4">
+                <div class="col-6 col-md-3">
+                  <h6 class="fw-bold">Core</h6>
+                  <ul class="list-unstyled">
+                    <li><a class="dropdown-item" href="#features">Overview</a></li>
+                    <li><a class="dropdown-item" href="#features">Performance</a></li>
+                    <li><a class="dropdown-item" href="#features">Security</a></li>
+                    <li><a class="dropdown-item" href="#features">Integrations</a></li>
+                  </ul>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <h6 class="fw-bold">Team</h6>
+                  <ul class="list-unstyled">
+                    <li><a class="dropdown-item" href="#about">Collaboration</a></li>
+                    <li><a class="dropdown-item" href="#about">Permissions</a></li>
+                    <li><a class="dropdown-item" href="#testimonials">Case Studies</a></li>
+                    <li><a class="dropdown-item" href="#pricing">Plans</a></li>
+                  </ul>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <h6 class="fw-bold">Analytics</h6>
+                  <ul class="list-unstyled">
+                    <li><a class="dropdown-item" href="#features">Dashboards</a></li>
+                    <li><a class="dropdown-item" href="#features">Reports</a></li>
+                    <li><a class="dropdown-item" href="#features">Realtime</a></li>
+                    <li><a class="dropdown-item" href="#features">Export</a></li>
+                  </ul>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <h6 class="fw-bold">Resources</h6>
+                  <ul class="list-unstyled">
+                    <li><a class="dropdown-item" href="#">API Docs</a></li>
+                    <li><a class="dropdown-item" href="#">Integrations</a></li>
+                    <li><a class="dropdown-item" href="#">Developers</a></li>
+                    <li><a class="dropdown-item" href="#">Support</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="row border-top pt-3">
+                <div class="col-md-8">
+                  <div class="d-flex gap-3 align-items-center">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=120&h=80&fit=crop" alt="Feature preview" class="rounded-3 shadow-sm" style="width:120px; height:80px; object-fit:cover;">
+                    <div>
+                      <h6 class="mb-1 fw-bold">Try our Dashboard</h6>
+                      <p class="mb-0 small text-muted">Interactive demo and guided tour for teams.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                  <a class="btn btn-primary btn-sm btn-rounded" href="#cta">Start Free Trial</a>
+                  <a class="btn btn-outline-secondary btn-sm btn-rounded ms-2" href="#pricing">View Plans</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <!-- /MEGA MENU -->
+
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="ms-3 d-flex gap-2 align-items-center">
+        <button id="themeToggle" class="btn btn-outline-secondary btn-sm" aria-label="Toggle theme">
+          <i class="bi bi-moon"></i>
+        </button>
+        <a class="btn btn-primary btn-sm btn-rounded" href="#cta">Get Started</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ===== HERO SECTION ===== -->
+<section id="home" class="hero">
+  <div class="container hero-content">
+    <div class="row align-items-center g-5">
+      
+      <!-- Hero Text -->
+      <div class="col-lg-6 text-center text-lg-start">
+        <h1 class="fw-bold mb-4">
+          Build Faster.<br>Launch Smarter.
+        </h1>
+        <p class="lead mb-4">
+          The complete SaaS platform for modern teams. Ship faster, collaborate better, scale effortlessly.
+        </p>
+        <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+          <a class="btn btn-light btn-lg btn-rounded" href="#cta">Start Free Trial</a>
+          <a class="btn btn-outline-light btn-lg btn-rounded" href="#features">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="col-lg-6 text-center">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=400&fit=crop" alt="Dashboard" class="hero-image">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section id="features" class="py-5 bg-light-gradient">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Powerful Features</h2>
+      <p class="section-subtitle">Everything you need to succeed</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card feature-card p-4 rounded-4 shadow-sm h-100">
+          <i class="bi bi-speedometer2 fs-1 text-primary mb-3"></i>
+          <h5 class="fw-bold mb-3">Lightning Fast</h5>
+          <p class="text-muted">Optimized performance with sub-100ms response times. Built for speed.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card feature-card p-4 rounded-4 shadow-sm h-100">
+          <i class="bi bi-shield-check fs-1 text-primary mb-3"></i>
+          <h5 class="fw-bold mb-3">Enterprise Security</h5>
+          <p class="text-muted">Bank-grade security with 256-bit encryption and compliance certifications.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card feature-card p-4 rounded-4 shadow-sm h-100">
+          <i class="bi bi-people fs-1 text-primary mb-3"></i>
+          <h5 class="fw-bold mb-3">Team Collaboration</h5>
+          <p class="text-muted">Built for teams. Real-time collaboration and seamless integrations.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card feature-card p-4 rounded-4 shadow-sm h-100">
+          <i class="bi bi-graph-up fs-1 text-primary mb-3"></i>
+          <h5 class="fw-bold mb-3">Advanced Analytics</h5>
+          <p class="text-muted">Deep insights with powerful dashboards and real-time reporting.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card feature-card p-4 rounded-4 shadow-sm h-100">
+          <i class="bi bi-puzzle fs-1 text-primary mb-3"></i>
+          <h5 class="fw-bold mb-3">Easy Integration</h5>
+          <p class="text-muted">Connect with 500+ apps. APIs designed for developers.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card feature-card p-4 rounded-4 shadow-sm h-100">
+          <i class="bi bi-headset fs-1 text-primary mb-3"></i>
+          <h5 class="fw-bold mb-3">24/7 Support</h5>
+          <p class="text-muted">Always available. Expert support team ready to help.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=600&fit=crop" alt="Team working" class="about-image">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="section-title mb-4">Why Choose SaaSify?</h2>
+        <p class="lead mb-4 text-muted">
+          We've built the platform trusted by thousands of teams worldwide. Proven, reliable, and continuously evolving.
+        </p>
+        <ul class="about-checklist mb-4">
+          <li><strong>Trusted by 10,000+</strong> companies globally</li>
+          <li><strong>99.99%</strong> uptime guarantee</li>
+          <li><strong>GDPR & SOC 2</strong> compliant</li>
+          <li><strong>$0 setup fees</strong>, pay as you grow</li>
+          <li><strong>Instant setup</strong>, live in minutes</li>
+          <li><strong>Free migration</strong> from competitors</li>
+        </ul>
+        <a class="btn btn-primary btn-lg btn-rounded" href="#pricing">View Pricing Plans</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING SECTION ===== -->
+<section id="pricing" class="py-5 bg-light-gradient">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-subtitle">Choose the plan that's right for you</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Starter Plan -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card pricing-card p-5 rounded-4 shadow-sm">
+          <h5 class="fw-bold mb-2">Starter</h5>
+          <p class="text-muted small mb-4">Perfect for individuals</p>
+          <div class="pricing-price mb-4">$29 <span class="fs-6">/mo</span></div>
+          <ul class="list-unstyled mb-4">
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Up to 5 users</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> 50GB storage</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Basic analytics</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Email support</li>
+          </ul>
+          <a class="btn btn-outline-primary w-100 btn-rounded" href="#cta">Get Started</a>
+        </div>
+      </div>
+
+      <!-- Professional Plan (Popular) -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card pricing-card popular p-5 rounded-4 shadow-sm position-relative">
+          <div class="pricing-badge">Most Popular</div>
+          <h5 class="fw-bold mb-2">Professional</h5>
+          <p class="text-muted small mb-4">For growing teams</p>
+          <div class="pricing-price mb-4">$79 <span class="fs-6">/mo</span></div>
+          <ul class="list-unstyled mb-4">
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Up to 50 users</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> 500GB storage</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Advanced analytics</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Priority support</li>
+          </ul>
+          <a class="btn btn-primary w-100 btn-rounded" href="#cta">Get Started</a>
+        </div>
+      </div>
+
+      <!-- Enterprise Plan -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card pricing-card p-5 rounded-4 shadow-sm">
+          <h5 class="fw-bold mb-2">Enterprise</h5>
+          <p class="text-muted small mb-4">For large organizations</p>
+          <div class="pricing-price mb-4">Custom</div>
+          <ul class="list-unstyled mb-4">
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Unlimited users</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Unlimited storage</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Custom integrations</li>
+            <li class="py-2"><i class="bi bi-check-circle text-primary me-2"></i> Dedicated support</li>
+          </ul>
+          <a class="btn btn-outline-primary w-100 btn-rounded" href="#contact">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS SECTION ===== -->
+<section id="testimonials" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Loved by Teams</h2>
+      <p class="section-subtitle">See what our customers have to say</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card testimonial-card p-4 rounded-4 shadow-sm">
+          <div class="stars mb-3">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+          </div>
+          <p class="mb-4">"SaaSify transformed how our team works. The ease of use and powerful features are unmatched."</p>
+          <div class="d-flex align-items-center">
+            <img src="https://i.pravatar.cc/150?img=1" alt="Sarah Johnson" class="avatar me-3">
+            <div>
+              <h6 class="fw-bold mb-0">Sarah Johnson</h6>
+              <small class="text-muted">CEO, TechCorp</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card testimonial-card p-4 rounded-4 shadow-sm">
+          <div class="stars mb-3">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+          </div>
+          <p class="mb-4">"The best investment we made this year. ROI was immediate and the support team is fantastic."</p>
+          <div class="d-flex align-items-center">
+            <img src="https://i.pravatar.cc/150?img=2" alt="Michael Chen" class="avatar me-3">
+            <div>
+              <h6 class="fw-bold mb-0">Michael Chen</h6>
+              <small class="text-muted">Founder, StartupPro</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card testimonial-card p-4 rounded-4 shadow-sm">
+          <div class="stars mb-3">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+          </div>
+          <p class="mb-4">"Exceeded all expectations. The integration process was seamless and the results are visible."</p>
+          <div class="d-flex align-items-center">
+            <img src="https://i.pravatar.cc/150?img=3" alt="Emily Rodriguez" class="avatar me-3">
+            <div>
+              <h6 class="fw-bold mb-0">Emily Rodriguez</h6>
+              <small class="text-muted">CTO, Digital Solutions</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEET OUR TEAM SECTION ===== -->
+<section id="team" class="py-5 bg-light-gradient">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="section-subtitle">The people building the product — designers, engineers and customer champions.</p>
+    </div>
+
+    <style>
+      .team-card { transition: transform .3s ease, box-shadow .3s ease; }
+      .team-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(37,99,235,.12); }
+      .team-avatar { width:100px; height:100px; object-fit:cover; border-radius:50%; border:4px solid #2563eb; }
+      .team-role { color:#64748b; font-size:.95rem; }
+      .team-social a { color:inherit; opacity:.8; transition:opacity .2s ease; }
+      .team-social a:hover { opacity:1; color:#2563eb; }
+    </style>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card team-card p-4 text-center rounded-4 shadow-sm h-100">
+          <img src="https://i.pravatar.cc/300?img=12" alt="Ava Martinez" class="team-avatar mb-3 mx-auto d-block">
+          <h6 class="fw-bold mb-1">Ava Martinez</h6>
+          <div class="team-role mb-3">Chief Executive Officer</div>
+          <p class="small text-muted mb-3">Visionary leader focused on product and growth.</p>
+          <div class="team-social d-flex justify-content-center gap-3">
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter fs-5"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card team-card p-4 text-center rounded-4 shadow-sm h-100">
+          <img src="https://i.pravatar.cc/300?img=22" alt="Liam Nguyen" class="team-avatar mb-3 mx-auto d-block">
+          <h6 class="fw-bold mb-1">Liam Nguyen</h6>
+          <div class="team-role mb-3">Head of Engineering</div>
+          <p class="small text-muted mb-3">Builds scalable systems and leads the engineering team.</p>
+          <div class="team-social d-flex justify-content-center gap-3">
+            <a href="#" aria-label="GitHub"><i class="bi bi-github fs-5"></i></a>
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter fs-5"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card team-card p-4 text-center rounded-4 shadow-sm h-100">
+          <img src="https://i.pravatar.cc/300?img=32" alt="Maya Patel" class="team-avatar mb-3 mx-auto d-block">
+          <h6 class="fw-bold mb-1">Maya Patel</h6>
+          <div class="team-role mb-3">Product Designer</div>
+          <p class="small text-muted mb-3">Designs intuitive experiences and leads UX research.</p>
+          <div class="team-social d-flex justify-content-center gap-3">
+            <a href="#" aria-label="Dribbble"><i class="bi bi-dribbble fs-5"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card team-card p-4 text-center rounded-4 shadow-sm h-100">
+          <img src="https://i.pravatar.cc/300?img=42" alt="Noah Kim" class="team-avatar mb-3 mx-auto d-block">
+          <h6 class="fw-bold mb-1">Noah Kim</h6>
+          <div class="team-role mb-3">Head of Customer Success</div>
+          <p class="small text-muted mb-3">Ensures customers get value and scale successfully.</p>
+          <div class="team-social d-flex justify-content-center gap-3">
+            <a href="#" aria-label="Email"><i class="bi bi-envelope fs-5"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== /MEET OUR TEAM SECTION ===== -->
+
+<!-- ===== CTA SECTION ===== -->
+<section id="cta" class="py-5">
+  <div class="container">
+    <div class="cta-section p-5 rounded-4 text-center">
+      <h2 class="fw-bold mb-3">Ready to Transform Your Workflow?</h2>
+      <p class="lead mb-4">Join thousands of teams already using SaaSify.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a class="btn btn-light btn-lg btn-rounded" href="#">Start Free Trial (14 days)</a>
+        <a class="btn btn-outline-light btn-lg btn-rounded" href="#">Schedule Demo</a>
+      </div>
+      <p class="text-white-50 mt-4 small">No credit card required • Full access • Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact" class="py-5 bg-body-tertiary">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <!-- Company Info -->
+      <div class="col-md-6 col-lg-3">
+        <h6 class="footer-section">SaaSify</h6>
+        <p class="text-muted small mb-4">The modern platform for teams that want to move fast.</p>
+        <div class="d-flex gap-2">
+          <div class="social-icon">
+            <i class="bi bi-facebook"></i>
+          </div>
+          <div class="social-icon">
+            <i class="bi bi-twitter"></i>
+          </div>
+          <div class="social-icon">
+            <i class="bi bi-linkedin"></i>
+          </div>
+          <div class="social-icon">
+            <i class="bi bi-github"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product -->
+      <div class="col-md-6 col-lg-3">
+        <h6 class="footer-section">Product</h6>
+        <ul class="list-unstyled">
+          <li><a class="footer-link" href="#features">Features</a></li>
+          <li><a class="footer-link" href="#pricing">Pricing</a></li>
+          <li><a class="footer-link" href="#">Security</a></li>
+          <li><a class="footer-link" href="#">Roadmap</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="col-md-6 col-lg-3">
+        <h6 class="footer-section">Company</h6>
+        <ul class="list-unstyled">
+          <li><a class="footer-link" href="#">About Us</a></li>
+          <li><a class="footer-link" href="#">Blog</a></li>
+          <li><a class="footer-link" href="#">Careers</a></li>
+          <li><a class="footer-link" href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-6 col-lg-3">
+        <h6 class="footer-section">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a class="footer-link" href="#">Privacy Policy</a></li>
+          <li><a class="footer-link" href="#">Terms of Service</a></li>
+          <li><a class="footer-link" href="#">Cookie Policy</a></li>
+          <li><a class="footer-link" href="#">GDPR</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-top pt-4">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="text-muted small mb-0">&copy; 2026 SaaSify. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="text-muted small mb-0">Made with <i class="bi bi-heart-fill text-danger"></i> by the SaaSify team</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Dark Mode Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const htmlElement = document.documentElement;
+  const savedTheme = localStorage.getItem('theme') || 'light';
+
+  // Set initial theme
+  htmlElement.setAttribute('data-bs-theme', savedTheme);
+  updateThemeIcon(savedTheme);
+
+  themeToggle.addEventListener('click', () => {
+    const currentTheme = htmlElement.getAttribute('data-bs-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    htmlElement.setAttribute('data-bs-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeIcon(newTheme);
+  });
+
+  function updateThemeIcon(theme) {
+    themeToggle.innerHTML = theme === 'light' 
+      ? '<i class="bi bi-moon"></i>' 
+      : '<i class="bi bi-sun"></i>';
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (href !== '#' && document.querySelector(href)) {
+        e.preventDefault();
+        document.querySelector(href).scrollIntoView({
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
